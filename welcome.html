@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f3f4f6;
+    }
+    nav {
+      background-color: #3b82f6;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-left h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .user-name {
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    button {
+      background-color: white;
+      color: #3b82f6;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background-color: #e0e7ff;
+    }
+    main {
+      text-align: center;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-left">
+      <h2>MyWebsite</h2>
+    </div>
+    <div class="nav-right">
+      <span class="user-name" id="userNameDisplay">User</span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1>🎉 Welcome to your dashboard!</h1>
+    <p>Glad to have you here, <strong id="userWelcomeName"></strong>!</p>
+  </main>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    }
+
+    document.getElementById('userNameDisplay').textContent = currentUser.name;
+    document.getElementById('userWelcomeName').textContent = currentUser.name;
+
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
